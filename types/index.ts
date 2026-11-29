@@ -133,7 +133,7 @@ export interface SiteMeta {
   title?: string;
   description: string;
   keywords?: string[];
-  /** Código de idioma BCP 47: "es", "en", "pt-BR". */
+  /** Idioma en que está escrito `content/site.ts` (BCP 47). El idioma mostrado lo define la ruta. */
   locale: string;
 }
 
@@ -230,7 +230,10 @@ export interface Labels {
     view: string;
     code: string;
     details: string;
-    close: string;
+    /** Página de proyecto: enlace de vuelta a la lista. */
+    all: string;
+    /** Página de proyecto: título de la lista de otros proyectos. */
+    more: string;
     context: string;
     role: string;
     highlights: string;
@@ -271,7 +274,6 @@ export interface Labels {
     offlineTitle: string;
     offlineText: string;
     retry: string;
-    backToTop: string;
     /** Aviso breve antes de recargar con la versión nueva. */
     updating: string;
   };
@@ -281,6 +283,10 @@ export interface Labels {
     closeMenu: string;
     skipToContent: string;
     externalLink: string;
+    /** Nombre accesible del menú principal. */
+    mainNav: string;
+    /** Nombre accesible de la barra inferior en móvil. */
+    sectionsNav: string;
   };
 }
 
@@ -299,4 +305,34 @@ export interface SiteConfig {
   languages: Language[];
   testimonials: Testimonial[];
   labels: Labels;
+}
+
+/** Lo que se escribe en `content/site.ts`: todo menos los textos de interfaz. */
+export type SiteContent = Omit<SiteConfig, 'labels'>;
+
+/**
+ * Traducción del contenido a otro idioma (por ejemplo `content/site.en.ts`).
+ * Sólo lleva textos: fechas, enlaces, imágenes y tecnologías se toman de `content/site.ts`.
+ */
+export interface SiteTranslation {
+  meta: Pick<SiteMeta, 'description'> & Partial<Pick<SiteMeta, 'title' | 'keywords'>>;
+  person: Pick<Person, 'role' | 'bio' | 'location'> & Partial<Pick<Person, 'avatarCaption' | 'availability' | 'cvFile'>>;
+  /** Reemplaza a `theme.robotMessages`. */
+  robotMessages?: string[];
+  /** Reemplaza a `now.items`. */
+  now?: string[];
+  /** Por `id` de cada puesto. */
+  experience: Record<string, Pick<Experience, 'role' | 'highlights'> & Partial<Pick<Experience, 'company' | 'summary'>>>;
+  /** Por `id` de cada proyecto. */
+  projects: Record<string, Pick<Project, 'title' | 'description'> & Partial<Pick<Project, 'client' | 'details'>>>;
+  education: Education[];
+  certifications: Certification[];
+  languages: Language[];
+  testimonials?: Testimonial[];
+  /**
+   * Términos sueltos que se repiten: grupos y elementos de habilidades,
+   * tecnologías con nombre traducible y ubicaciones de la experiencia.
+   * Lo que no aparece aquí se muestra igual que en el idioma base.
+   */
+  terms?: Record<string, string>;
 }

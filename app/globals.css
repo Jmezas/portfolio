@@ -82,6 +82,11 @@
     @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
   }
 
+  /* Fila de dos columnas: etiqueta angosta a la izquierda y contenido a la derecha. En móvil se apila. */
+  .label-row {
+    @apply grid gap-x-10 md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)];
+  }
+
   .eyebrow {
     @apply font-mono text-xs uppercase tracking-[0.18em] text-muted;
   }

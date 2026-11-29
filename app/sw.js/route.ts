@@ -1,3 +1,5 @@
+import { defaultLocale, locales } from '@/lib/i18n';
+
 export const dynamic = 'force-static';
 
 /**
@@ -8,7 +10,9 @@ const script = `/* Portafolio · service worker · build ${process.env.NEXT_PUBL
 const VERSION = '${process.env.NEXT_PUBLIC_BUILD_ID}';
 const SHELL = 'shell-' + VERSION;
 const RUNTIME = 'runtime-' + VERSION;
-const PRECACHE = ['/', '/offline'];
+const LOCALES = ${JSON.stringify(locales)};
+const DEFAULT_LOCALE = '${defaultLocale}';
+const PRECACHE = LOCALES.flatMap((locale) => ['/' + locale, '/' + locale + '/offline']);
 const STATIC = /\\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|pdf|css|js)$/i;
 
 self.addEventListener('install', (event) => {
@@ -29,6 +33,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
+
+// Idioma de la ruta; en la raíz (sin idioma) se usa el del navegador.
+function localeOf(url) {
+  const first = url.pathname.split('/')[1];
+  if (LOCALES.includes(first)) return first;
+  const language = (self.navigator.language || '').slice(0, 2).toLowerCase();
+  return LOCALES.includes(language) ? language : DEFAULT_LOCALE;
+}
 
 function isStatic(url) {
   return (
@@ -52,11 +64,17 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(SHELL).then((cache) => cache.put(request, copy));
+          // La raíz responde con una redirección por idioma: no se guarda.
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(SHELL).then((cache) => cache.put(request, copy));
+          }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match('/')) || caches.match('/offline')),
+        .catch(async () => {
+          const home = '/' + localeOf(url);
+          return (await caches.match(request)) || (await caches.match(home)) || caches.match(home + '/offline');
+        }),
     );
     return;
   }

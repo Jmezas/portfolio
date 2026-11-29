@@ -12,7 +12,7 @@ export default function Skills({ site, number }: { site: SiteConfig; number: str
       <dl className="divide-y divide-line border-y border-line">
         {site.skills.map((group, index) => (
           <Reveal key={group.label} delay={Math.min(index * 0.04, 0.2)}>
-            <div className="grid gap-x-10 gap-y-2 py-5 md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)]">
+            <div className="label-row gap-y-2 py-5">
               <dt className="eyebrow pt-1">{group.label}</dt>
               <dd className="flex flex-wrap gap-x-4 gap-y-2 text-[15px] leading-relaxed">
                 {group.items.map((item) => (

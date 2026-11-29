@@ -23,7 +23,7 @@ export default function Experience({ site, number }: { site: SiteConfig; number:
       >
         {site.experience.map((job, index) => (
           <Reveal as="li" key={job.id} delay={Math.min(index * 0.04, 0.2)} className="py-7 first:pt-0 last:pb-0 md:py-9">
-            <article className="grid gap-x-10 gap-y-3 md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)]">
+            <article className="label-row gap-y-3">
               <header className="font-mono text-xs leading-6 text-muted">
                 <time>{formatPeriod(job, meta.locale, labels.experience.present)}</time>
                 {job.location && <p>{job.location}</p>}

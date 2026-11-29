@@ -24,7 +24,7 @@ Abre http://localhost:3000.
 
 | Bloque           | Qué contiene                                                                 |
 | ---------------- | ---------------------------------------------------------------------------- |
-| `meta`           | URL pública, descripción SEO, palabras clave e idioma (`es`, `en`, ...).      |
+| `meta`           | URL pública, descripción SEO, palabras clave e idioma en que escribes.        |
 | `theme`          | Color de acento en modo claro y oscuro (hex).                                 |
 | `person`         | Nombre, rol, bio, ubicación, correo, teléfono, foto, CV y disponibilidad.     |
 | `socials`        | Enlaces externos (GitHub, LinkedIn, WhatsApp, sitio web...).                  |
@@ -35,14 +35,13 @@ Abre http://localhost:3000.
 | `certifications` | Certificados con emisor y año.                                                |
 | `languages`      | Idiomas y nivel.                                                              |
 | `testimonials`   | Referencias reales. Vacío = la sección no se muestra.                         |
-| `labels`         | Textos de la interfaz. Usa `es` o `en` desde `lib/labels.ts`, o crea el tuyo. |
 
 Reglas:
 
 - Cualquier arreglo vacío (`[]`) oculta su sección y su enlace en el menú.
 - Los años de experiencia se calculan solos a partir de la fecha más antigua de `experience`.
 - Si un puesto no tiene `end`, se muestra como "Actualidad".
-- Las fechas se formatean según `meta.locale` (por ejemplo "May 2025" o "Mayo 2025").
+- Las fechas se formatean según el idioma de la página (por ejemplo "May 2025" o "Mayo 2025").
 
 ### 2. Archivos en `/public`
 
@@ -54,15 +53,28 @@ Reglas:
 Se generan automáticamente a partir de tu nombre y color de acento:
 
 - `/icon` usa tus iniciales (`app/icon.tsx`).
-- `/opengraph-image` muestra nombre, rol y ubicación (`app/opengraph-image.tsx`).
+- `/opengraph-image` muestra nombre, rol y ubicación (`app/[locale]/opengraph-image.tsx`).
 
 No necesitas diseñar imágenes.
 
-### 4. Otro idioma
+### 4. Idiomas
 
-1. Cambia `meta.locale` (por ejemplo `'en'`).
-2. Importa `en` en lugar de `es` desde `lib/labels.ts`, o copia uno de esos objetos y tradúcelo.
-3. Escribe tu contenido en ese idioma.
+El sitio se publica en español (`/es`) e inglés (`/en`). La raíz `/` redirige según, en este orden:
+
+1. La elección manual del visitante (botón `EN` / `ES` del encabezado, guardada en la cookie `locale`).
+2. El país: Latinoamérica ve español, el resto inglés. El país llega en una cabecera del proxy o CDN
+   (`CF-IPCountry` de Cloudflare, `X-Vercel-IP-Country`, `CloudFront-Viewer-Country` o `X-Country-Code`
+   si configuras GeoIP en nginx).
+3. Si ninguna cabecera informa el país, el idioma del navegador (`Accept-Language`).
+
+Dónde va cada cosa:
+
+- `content/site.ts`: contenido en español.
+- `content/site.en.ts`: su traducción. Experiencia y proyectos se enlazan por `id`. Si agregas algo en
+  español y falta la traducción, `npm run build` falla y dice qué falta.
+- `lib/labels.ts`: textos de la interfaz por idioma.
+- `lib/i18n.ts`: lista de idiomas y países. Para otro idioma: agrégalo a `locales`, asigna sus países en
+  `countryLocales`, traduce `labels` y crea `content/site.<idioma>.ts` (regístralo en `content/index.ts`).
 
 ## Estructura
 
@@ -78,8 +90,8 @@ types/               Interfaces TypeScript del contenido
 
 ## PWA y actualización automática
 
-- `app/manifest.ts` genera el manifiesto desde `content/site.ts`; `app/icon.tsx` y `app/apple-icon.tsx` crean los iconos con tus iniciales y color de acento.
-- `app/sw.js/route.ts` sirve el service worker con el identificador del build dentro. Páginas con red primero y respaldo en caché; estáticos con caché primero. Sin red se muestra lo último visto o `app/offline/page.tsx`.
+- `app/[locale]/manifest.webmanifest/route.ts` genera el manifiesto de cada idioma desde el contenido; `app/icon.tsx` y `app/apple-icon.tsx` crean los iconos con tus iniciales y color de acento.
+- `app/sw.js/route.ts` sirve el service worker con el identificador del build dentro. Páginas con red primero y respaldo en caché; estáticos con caché primero. Sin red se muestra lo último visto o `app/[locale]/offline/page.tsx`.
 - `components/ui/PwaRegister.tsx` registra el service worker, consulta `/version` cada minuto y al volver a la pestaña. Si hay un build nuevo, muestra un aviso y recarga sola. También ofrece "Instalar" cuando el navegador lo permite y el botón de volver arriba.
 - Cada `npm run build` genera un identificador nuevo (`next.config.ts`). Para fijarlo, define `BUILD_ID` al compilar.
 

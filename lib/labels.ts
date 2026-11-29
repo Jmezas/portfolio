@@ -1,8 +1,9 @@
 import type { Labels } from '@/types';
+import type { Locale } from '@/lib/i18n';
 
 /**
- * Textos de la interfaz. Elige `es` o `en` en `content/site.ts`,
- * o copia uno de estos objetos y tradúcelo a tu idioma.
+ * Textos de la interfaz, uno por idioma de `lib/i18n.ts`.
+ * Para sumar un idioma copia uno de estos objetos, tradúcelo y agrégalo a `labels`.
  */
 
 export const es: Labels = {
@@ -59,7 +60,8 @@ export const es: Labels = {
     view: 'Ver proyecto',
     code: 'Ver código',
     details: 'Detalles',
-    close: 'Cerrar',
+    all: 'Todos los proyectos',
+    more: 'Más proyectos',
     context: 'Contexto',
     role: 'Mi rol',
     highlights: 'Puntos clave',
@@ -98,7 +100,6 @@ export const es: Labels = {
     offlineTitle: 'Sin conexión',
     offlineText: 'No hay internet en este momento. Lo último que viste sigue disponible; vuelve a intentarlo cuando recuperes la señal.',
     retry: 'Reintentar',
-    backToTop: 'Volver arriba',
     updating: 'Hay una versión nueva. Actualizando…',
   },
   a11y: {
@@ -107,6 +108,8 @@ export const es: Labels = {
     closeMenu: 'Cerrar menú',
     skipToContent: 'Ir al contenido',
     externalLink: 'se abre en una pestaña nueva',
+    mainNav: 'Principal',
+    sectionsNav: 'Secciones',
   },
 };
 
@@ -164,7 +167,8 @@ export const en: Labels = {
     view: 'View project',
     code: 'View code',
     details: 'Details',
-    close: 'Close',
+    all: 'All projects',
+    more: 'More projects',
     context: 'Context',
     role: 'My role',
     highlights: 'Highlights',
@@ -203,7 +207,6 @@ export const en: Labels = {
     offlineTitle: 'You are offline',
     offlineText: 'There is no internet connection right now. What you already saw is still available; try again when you are back online.',
     retry: 'Retry',
-    backToTop: 'Back to top',
     updating: 'New version available. Updating…',
   },
   a11y: {
@@ -212,5 +215,9 @@ export const en: Labels = {
     closeMenu: 'Close menu',
     skipToContent: 'Skip to content',
     externalLink: 'opens in a new tab',
+    mainNav: 'Main',
+    sectionsNav: 'Sections',
   },
 };
+
+export const labels: Record<Locale, Labels> = { es, en };

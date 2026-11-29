@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import type { CSSProperties } from 'react';
 import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
-import { site } from '@/content/site';
-import { buildMetadata, personJsonLd } from '@/lib/seo';
+import { getSite } from '@/content';
+import { localeStaticParams, requireLocale, type LocaleParams } from '@/lib/params';
+import { buildMetadata, siteJsonLd } from '@/lib/seo';
+import JsonLd from '@/components/ui/JsonLd';
 import PwaRegister from '@/components/ui/PwaRegister';
-import './globals.css';
+import '../globals.css';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const serif = Instrument_Serif({
@@ -16,7 +18,13 @@ const serif = Instrument_Serif({
 });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
-export const metadata: Metadata = buildMetadata(site);
+export const dynamicParams = false;
+export const generateStaticParams = localeStaticParams;
+
+export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  const locale = requireLocale((await params).locale);
+  return buildMetadata(getSite(locale), locale);
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -31,24 +39,23 @@ export const viewport: Viewport = {
 /* Aplica el tema guardado antes del primer render para evitar el parpadeo. */
 const themeScript = `(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children, params }: { children: React.ReactNode; params: LocaleParams }) {
+  const locale = requireLocale((await params).locale);
+  const site = getSite(locale);
   const accentVars = {
     '--accent-light': site.theme.accent,
     '--accent-dark': site.theme.accentDark,
   } as CSSProperties;
 
   return (
-    <html lang={site.meta.locale} suppressHydrationWarning style={accentVars}>
+    <html lang={locale} suppressHydrationWarning style={accentVars}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(site)) }}
-        />
+        <JsonLd data={siteJsonLd(site)} />
       </head>
       <body className={`${sans.variable} ${serif.variable} ${mono.variable} font-sans antialiased`}>
         {children}
-        <PwaRegister labels={site.labels.pwa} />
+        <PwaRegister labels={site.labels.pwa} backToTop={site.labels.footer.backToTop} />
       </body>
     </html>
   );

@@ -1,5 +1,4 @@
-import type { SiteConfig } from '@/types';
-import { es } from '@/lib/labels';
+import type { SiteContent } from '@/types';
 
 /**
  * ÚNICO archivo que debes editar para personalizar el portafolio.
@@ -7,9 +6,10 @@ import { es } from '@/lib/labels';
  * - Deja un arreglo vacío (`[]`) y esa sección desaparece junto con su enlace del menú.
  * - Fechas en formato "YYYY-MM". Sin `end` se muestra "Actualidad".
  * - Imágenes y PDF van en /public y se referencian con ruta absoluta ("/perfil.jpg").
- * - Para otro idioma cambia `meta.locale` y `labels` (ver lib/labels.ts).
+ * - Este archivo va en español. Cada texto nuevo necesita su traducción en `content/site.en.ts`;
+ *   si falta, el build avisa cuál.
  */
-export const site: SiteConfig = {
+export const site: SiteContent = {
   meta: {
     url: 'https://jhasermeza.com',
     description:
@@ -556,6 +556,4 @@ export const site: SiteConfig = {
    * un nombre. Vacío = la sección no se muestra.
    */
   testimonials: [],
-
-  labels: es,
 };

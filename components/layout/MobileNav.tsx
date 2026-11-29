@@ -5,6 +5,9 @@ import { Briefcase, GraduationCap, Home, Layers, Mail, Sparkles, Wrench } from '
 
 interface MobileNavProps {
   items: { key: string; href: string; label: string }[];
+  label: string;
+  /** Pestaña marcada de forma fija. Sin ella se marca la sección visible al desplazarse. */
+  current?: string;
 }
 
 const ICONS = {
@@ -18,10 +21,11 @@ const ICONS = {
 } as const;
 
 /** Barra inferior para teléfonos: las secciones principales siempre a un toque. */
-export default function MobileNav({ items }: MobileNavProps) {
-  const [active, setActive] = useState(items[0]?.key ?? 'top');
+export default function MobileNav({ items, label, current }: MobileNavProps) {
+  const [active, setActive] = useState(current ?? items[0]?.key ?? 'top');
 
   useEffect(() => {
+    if (current) return;
     const targets = items.map((item) => document.getElementById(item.key)).filter((el): el is HTMLElement => Boolean(el));
     if (!targets.length) return;
     const observer = new IntersectionObserver(
@@ -33,15 +37,15 @@ export default function MobileNav({ items }: MobileNavProps) {
     );
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [items]);
+  }, [items, current]);
 
   return (
-    <nav aria-label="Secciones" className="mobile-tabbar md:hidden">
+    <nav aria-label={label} className="mobile-tabbar md:hidden">
       {items.map((item) => {
         const Icon = ICONS[item.key as keyof typeof ICONS] ?? Layers;
-        const current = active === item.key;
+        const isActive = active === item.key;
         return (
-          <a key={item.key} href={item.href} aria-current={current ? 'location' : undefined} className={`mobile-tab ${current ? 'is-active' : ''}`}>
+          <a key={item.key} href={item.href} aria-current={isActive ? 'location' : undefined} className={`mobile-tab ${isActive ? 'is-active' : ''}`}>
             <Icon size={20} strokeWidth={1.75} aria-hidden />
             <span>{item.label}</span>
           </a>

@@ -8,7 +8,7 @@ export default function Now({ site, number }: { site: SiteConfig; number: string
 
   return (
     <section id="now" className="container-narrow scroll-mt-20 py-12 md:py-20">
-      <Reveal className="grid gap-6 border-t border-line pt-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-x-10 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <Reveal className="label-row gap-y-6 border-t border-line pt-6">
         <div>
           <div className="flex items-baseline gap-4">
             <span className="eyebrow">{number}</span>

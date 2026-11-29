@@ -1,11 +1,14 @@
 import { ImageResponse } from 'next/og';
-import { site } from '@/content/site';
+import { getSite } from '@/content';
+import { site as baseSite } from '@/content/site';
+import { requireLocale, type LocaleParams } from '@/lib/params';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = site.person.name;
+export const alt = baseSite.person.name;
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage({ params }: { params: LocaleParams }) {
+  const site = getSite(requireLocale((await params).locale));
   const host = site.meta.url.replace(/^https?:\/\//, '');
   return new ImageResponse(
     (

@@ -18,7 +18,7 @@ const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID;
  * Registra el service worker, detecta versiones nuevas y recarga sola la página,
  * ofrece instalar la app y muestra el botón "volver arriba".
  */
-export default function PwaRegister({ labels }: { labels: Labels['pwa'] }) {
+export default function PwaRegister({ labels, backToTop }: { labels: Labels['pwa']; backToTop: string }) {
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstall, setShowInstall] = useState(false);
   const [showTop, setShowTop] = useState(false);
@@ -147,8 +147,8 @@ export default function PwaRegister({ labels }: { labels: Labels['pwa'] }) {
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label={labels.backToTop}
-        title={labels.backToTop}
+        aria-label={backToTop}
+        title={backToTop}
         className={`back-to-top ${showTop ? 'is-visible' : ''}`}
       >
         <ArrowUp size={18} strokeWidth={1.75} />

@@ -4,17 +4,24 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Menu, X } from 'lucide-react';
 import LocalTime from '@/components/ui/LocalTime';
+import LanguageSwitch from '@/components/ui/LanguageSwitch';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import type { Labels } from '@/types';
+import type { Locale } from '@/lib/i18n';
 
 interface HeaderProps {
   name: string;
   items: { href: string; label: string }[];
   labels: Labels['a11y'];
+  locale: Locale;
+  /** Ruta actual sin el idioma, para el selector de idioma. Vacío en la portada. */
+  path?: string;
+  /** Destino del nombre: el inicio de la portada. */
+  homeHref: string;
   clock?: { timeZone: string; locale: string; label: string };
 }
 
-export default function Header({ name, items, labels, clock }: HeaderProps) {
+export default function Header({ name, items, labels, locale, path, homeHref, clock }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -54,7 +61,7 @@ export default function Header({ name, items, labels, clock }: HeaderProps) {
     >
       <div className="container-narrow flex h-16 items-center justify-between">
         <div className="flex items-center gap-5">
-          <a href="#top" className="font-serif text-xl tracking-tight" onClick={() => setOpen(false)}>
+          <a href={homeHref} className="font-serif text-xl tracking-tight" onClick={() => setOpen(false)}>
             {name}
           </a>
           {clock && (
@@ -67,16 +74,18 @@ export default function Header({ name, items, labels, clock }: HeaderProps) {
           )}
         </div>
 
-        <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
+        <nav aria-label={labels.mainNav} className="hidden items-center gap-7 md:flex">
           {items.map((item) => (
             <a key={item.href} href={item.href} className="nav-link text-sm text-muted transition-colors hover:text-fg">
               {item.label}
             </a>
           ))}
+          <LanguageSwitch current={locale} path={path} />
           <ThemeToggle label={labels.toggleTheme} />
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitch current={locale} path={path} />
           <ThemeToggle label={labels.toggleTheme} />
           <button
             type="button"
@@ -96,7 +105,7 @@ export default function Header({ name, items, labels, clock }: HeaderProps) {
         createPortal(
         <nav
           id="mobile-nav"
-          aria-label="Principal"
+          aria-label={labels.mainNav}
           className="mobile-nav header-surface fixed inset-x-0 bottom-0 z-30 overflow-y-auto border-t border-line backdrop-blur-md md:hidden"
           style={{ top: 'calc(4rem + env(safe-area-inset-top))' }}
         >

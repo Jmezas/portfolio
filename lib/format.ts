@@ -1,4 +1,4 @@
-import type { Experience, SiteConfig } from '@/types';
+import type { Experience, Project, SiteConfig } from '@/types';
 
 /** Convierte "YYYY-MM" en Date (primer día del mes, hora local). */
 export function parseMonth(value: string): Date {
@@ -54,6 +54,21 @@ export function cvFileName(site: SiteConfig): string {
     .replace(/[^a-zA-Z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
   return `CV-${slug}.pdf`;
+}
+
+/** Un proyecto tiene página propia sólo si hay detalles que contar. */
+export function hasProjectPage(project: Project): boolean {
+  const { details } = project;
+  return Boolean(details && (details.context || details.role || details.highlights?.length));
+}
+
+/** Texto alternativo de la captura de un proyecto. */
+export function projectImageAlt(project: Project): string {
+  return project.client ? `${project.title} · ${project.client}` : project.title;
+}
+
+export function projectPath(locale: string, id: string): string {
+  return `/${locale}/projects/${id}`;
 }
 
 /** Secciones que tienen contenido; define la navegación. */

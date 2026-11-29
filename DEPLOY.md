@@ -69,7 +69,7 @@ docker rm portfolio-jhaser 2>/dev/null || true
 docker pull 196728492488.dkr.ecr.us-east-1.amazonaws.com/portfolio-jhaser:latest
 
 # 4. Ejecutar el contenedor
-docker run -d --name portfolio-jhaser --network app-network --restart unless-stopped 196728492488.dkr.ecr.us-east-1.amazonaws.com/portfolio-jhaser:latest
+docker run -d --name portfolio-jhaser --network erp-network --restart unless-stopped 196728492488.dkr.ecr.us-east-1.amazonaws.com/portfolio-jhaser:latest
 
 # 5. Verificar que está corriendo
 docker ps | grep portfolio-jhaser
