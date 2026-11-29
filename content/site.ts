@@ -11,7 +11,7 @@ import type { SiteContent } from '@/types';
  */
 export const site: SiteContent = {
   meta: {
-    url: 'https://jhasermeza.com',
+    url: 'https://jhaser.gorydata.com',
     description:
       'Ingeniero de Sistemas con más de 8 años construyendo software empresarial: APIs con .NET, Node.js y Java, frontend con Angular, apps móviles con Flutter e infraestructura en AWS con Docker.',
     keywords: [
