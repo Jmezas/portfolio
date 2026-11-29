@@ -54,6 +54,16 @@ export default async function RootLayout({ children, params }: { children: React
         <JsonLd data={siteJsonLd(site)} />
       </head>
       <body className={`${sans.variable} ${serif.variable} ${mono.variable} font-sans antialiased`}>
+        {/*
+          Va aquí y no dentro de la página: al navegar, Next enfoca el primer elemento
+          de la página nueva, y si fuera este enlace aparecería solo en cada cambio.
+        */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg"
+        >
+          {site.labels.a11y.skipToContent}
+        </a>
         {children}
         <PwaRegister labels={site.labels.pwa} backToTop={site.labels.footer.backToTop} />
       </body>

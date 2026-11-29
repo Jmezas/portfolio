@@ -16,7 +16,7 @@ interface PageShellProps {
   children: ReactNode;
 }
 
-/** Marco común de todas las páginas: enlace de salto, encabezado, contenido, pie y barra inferior. */
+/** Marco común de todas las páginas: encabezado, contenido, pie y barra inferior. */
 export default function PageShell({ site, locale, path = '', activeTab, children }: PageShellProps) {
   const { labels, person } = site;
   // En la portada los enlaces son anclas de la misma página; fuera de ella vuelven a la portada.
@@ -32,13 +32,6 @@ export default function PageShell({ site, locale, path = '', activeTab, children
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg"
-      >
-        {labels.a11y.skipToContent}
-      </a>
-
       <Header
         name={person.shortName ?? person.name}
         items={navItems}
@@ -49,7 +42,8 @@ export default function PageShell({ site, locale, path = '', activeTab, children
         clock={person.timeZone ? { timeZone: person.timeZone, locale, label: labels.hero.localTime } : undefined}
       />
 
-      <main id="main" className="pb-[calc(3.75rem+env(safe-area-inset-bottom))] md:pb-0">
+      {/* tabIndex -1: recibe el foco del enlace de salto (en el layout) y al cambiar de página. */}
+      <main id="main" tabIndex={-1} className="scroll-mt-16 pb-[calc(3.75rem+env(safe-area-inset-bottom))] outline-none md:pb-0">
         {children}
       </main>
 

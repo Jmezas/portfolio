@@ -14,7 +14,7 @@ export default async function OfflinePage({ params }: { params: LocaleParams }) 
   const site = getSite(locale);
   const { pwa } = site.labels;
   return (
-    <main className="container-narrow flex min-h-[100dvh] flex-col items-start justify-center py-16">
+    <main id="main" tabIndex={-1} className="container-narrow flex min-h-[100dvh] flex-col items-start justify-center py-16 outline-none">
       <p className="eyebrow">{site.person.shortName ?? site.person.name}</p>
       <h1 className="mt-4 font-serif text-5xl leading-none tracking-tight md:text-6xl">{pwa.offlineTitle}</h1>
       <p className="mt-6 max-w-prose text-lg text-muted">{pwa.offlineText}</p>
